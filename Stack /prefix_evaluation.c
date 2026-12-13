@@ -1,0 +1,49 @@
+
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+#define MAX 50
+int stack[MAX];
+int top = -1;
+void push(int element) {
+    if (top == MAX -1){printf("stack is full\n");return;}
+    else {
+
+        stack[top++] = element;
+    }
+}
+int pop() {
+    if (top ==-1){printf("stack is empty\n");return 0;}
+    else return stack[--top];
+}
+
+int evaluatePrefix(char* expr) {
+  // starts from right to left 
+    for (int i = strlen(expr) - 1; i >= 0; i--) {
+        if (isdigit(expr[i])) {
+            push(expr[i] - '0');
+        }else {
+            int op1 = pop();
+            int op2 = pop();
+            switch (expr[i]) {
+                case '+':push(op1 + op2);break;
+                case '-':push(op1 - op2);break;
+                case '*':push(op1 * op2);break;
+                case '/':push(op1 / op2);break;
+            }
+        }
+    }
+    return pop();
+}
+
+
+
+int main(void) {
+    
+
+    char expr[MAX] = "-+3/825";
+    printf("Prefix: %s\n", expr);
+    printf("Result: %d\n", evaluatePrefix(expr));
+
+    return 0;
+}
