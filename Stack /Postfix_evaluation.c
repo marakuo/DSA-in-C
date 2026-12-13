@@ -1,4 +1,4 @@
-
+// postfix  => infex  note that the sanning direction if L => R
 #include <stdio.h>
 #include <ctype.h>
 #define MAX 50
