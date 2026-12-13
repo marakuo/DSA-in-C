@@ -1,7 +1,5 @@
 
 #include <stdio.h>
-#include <stdbool.h>
-#include <stdlib.h>
 #include <ctype.h>
 #define MAX 50
 int stack[MAX];
@@ -19,13 +17,13 @@ int pop() {
 }
 
 int evaluatePostfix(char* expr)  {
-    for (int i =0; expr[i]; i++) {
+    for (int i =0; expr[i]; i++) { // shortcut for => for (i = 0; expr[i] != '\0'; i++)
         if (isdigit(expr[i])) {
             push(expr[i] - '0');
         }
         else {
-            int op2 = pop();
-            int op1 = pop();
+            int op2 = pop(); // first popped 
+            int op1 = pop(); // second popped 
             switch (expr[i]) {
                 case '+':push(op1 + op2);break;
                 case '-':push(op1 - op2);break;
